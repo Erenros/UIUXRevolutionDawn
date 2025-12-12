@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "mi input",
+    "maps": [
+        {
+            "name": "ui",
+            "id": "d1c9d84e-fbec-48f8-aac9-658b99a5c6ca",
+            "actions": [
+                {
+                    "name": "mousse pos",
+                    "type": "Value",
+                    "id": "a08275f0-f0d7-4226-8e81-b720211df80f",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "click",
+                    "type": "Button",
+                    "id": "cba1983e-19f8-4b12-83b7-88f44895e6ee",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "9e790a47-6724-41a5-8d76-60f5c1b8fcc7",
+                    "path": "<Mouse>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "mousse pos",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4b16765c-ac5d-46e1-91f4-fc2858f4297d",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
