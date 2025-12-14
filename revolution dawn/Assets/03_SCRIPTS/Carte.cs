@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -5,10 +6,10 @@ using UnityEngine.UI;
 
 public class Carte : MonoBehaviour
 {
-    public string name;
-    public string type;
-    public string text;
-    public string action;
+    public string _name;
+    public string _life;
+    public string _attaque;
+    public string _mana;
 
     public TMP_Text _tmp_name;
     public TMP_Text _tmp_life;
@@ -23,8 +24,8 @@ public class Carte : MonoBehaviour
 
     [SerializeField] float _multi_mouve_x;
     [SerializeField] float _multi_mouve_y;
-    [SerializeField] private float _rota_speed = 10f;
-    [SerializeField] private float _move_speed = 10f;
+    [SerializeField] private float _rota_speed;
+    [SerializeField] private float _move_speed;
 
     [SerializeField] private Animator _anima;
 
@@ -32,26 +33,36 @@ public class Carte : MonoBehaviour
     private Color _def_color;
 
     private Vector3 _target_rotation;
+
     private Vector3 _target_pos;
     private Quaternion _rota_target;
+
+    private Quaternion _memori_rota_target;
 
     private Vector2 _last_pos;
 
 
 
-    private bool _select = false;
-    private bool _move = false;
-    private bool _rota = false;
+    private bool _select;
+    private bool _move;
+    private bool _rota;
 
     private void Start()
     {
         _def_color = _bordur.color;
+    }
+    public Carte()
+    {
+        _select = false ;
+        _move = false ;
+        _rota = false ;
     }
     
 
     public void HoverEnter()
     {
         _bordur.color = _color_hover;
+        _rota_target = Quaternion.Euler(0, 0, 0);
         _anima.Play("hover");
         eventmanager.CarteHover?.Invoke(this.gameObject);
     }
@@ -60,6 +71,7 @@ public class Carte : MonoBehaviour
     {
         if (_select) return;
         _bordur.color = _def_color;
+        _rota_target = _memori_rota_target;
         _anima.Play("unhover");
         eventmanager.CarteUnhover?.Invoke(this.gameObject);
     }
@@ -71,20 +83,19 @@ public class Carte : MonoBehaviour
 
     public void Drag()
     {
+        
+        _rota_target = Quaternion.Euler(0, 0, 0);
         _bordur.color = _color_select;
         _select = true;
+        _move = false;
+        _rota = false;
         _last_pos = transform.position;
     }
-    public void Drop(Vector3 new_pos,Quaternion new_rota)
-    {
-        _bordur.color = _color_hover;
-        _select = false;
-        SetPosition(new_pos);
-        SetRotation(new_rota);
-    }
+
     public void Drop()
     {
         _bordur.color = _color_hover;
+        _rota_target = _memori_rota_target;
         _select = false;
         _move = true;
         _rota = true;
@@ -130,10 +141,13 @@ public class Carte : MonoBehaviour
     public void SetPosition(Vector3 pos)
     {
         _target_pos = pos;
+        _move = true;
 
     }
     public void SetRotation(Quaternion rota)
     {
         _rota_target = rota;
+        _memori_rota_target = rota;
+        _rota = true;
     }
 }

@@ -1,0 +1,35 @@
+{
+  "card": [
+
+    {
+      "id": 0,
+      "name": "Soldier",
+      "background": "basic",
+      "description": "Il est unique, du moins il le croit parce que ses parents le lui ont dit.",
+      "life": 2,
+      "attaque": 2,
+      "mana": 0
+    },
+
+    {
+      "id": 1,
+      "name": "Shield Man",
+      "background": "shieldman",
+      "description": "Il a un grand bouclier parce qu'il ne veut pas se blesser, mais ils le mettent toujours en première ligne.",
+      "life": 5,
+      "attaque": 1,
+      "mana": 0
+    }
+
+
+
+    
+
+
+
+
+
+
+
+  ]
+}

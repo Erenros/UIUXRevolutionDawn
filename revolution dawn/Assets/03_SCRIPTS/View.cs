@@ -10,15 +10,10 @@ public class View : MonoBehaviour
     {
         if (c.TryGetComponent<Carte>(out var compo))
         {
-            compo.name = compo.name;
-            compo.type = compo.type;
-            compo.text = compo.text;
-            compo.action = compo.action;
-
-            compo._tmp_name.text = compo.name;
-            compo._tmp_life.text = compo.type;
-            compo._tmp_attaque.text = compo.text;
-            compo._tmp_mana.text = compo.action;
+            compo._tmp_name.text = compo._name;
+            compo._tmp_life.text = compo._life;
+            compo._tmp_attaque.text = compo._attaque;
+            compo._tmp_mana.text = compo._mana;
 
             return c;
         }

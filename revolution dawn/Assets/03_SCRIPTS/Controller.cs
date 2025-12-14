@@ -83,26 +83,19 @@ public class Controller : MonoBehaviour
         if (newobj.TryGetComponent<Carte>(out var compo))
         {
             _index++;
-            Carte temp_c = NewCard(2);
-            compo.name = temp_c.name;
-            compo.type = temp_c.type;
-            compo.text = temp_c.text;
-            compo.action = temp_c.action;
+            NewCard(compo);
         }
         if (_view != null) _view.CreateCard(newobj);
         AddInv(newobj);
+        UpdateInv();
     }
 
-    private Carte NewCard(int id)
+    private void NewCard(Carte carte)
     {
-        Carte carte = new Carte();
-
-        carte.name = "fouting";
-        carte.type = "action physique";
-        carte.text = "le moment est venue de courir";
-        carte.action = "run";
-
-        return carte;
+        carte._name = "shield Man";
+        carte._life = "5";
+        carte._attaque = "1";
+        carte._mana = "2";
     }
 
     private void AddInv(GameObject obj)
@@ -116,9 +109,10 @@ public class Controller : MonoBehaviour
         element.position = _data.GetInvCarte().Count;
 
         _data.AddInv(element);
+    }
 
-
-
+    private void UpdateInv()
+    {
         int index = 1;
         int size = _data.GetInvCarte().Count;
         float ecart = 1f / (1 + size);
@@ -133,8 +127,6 @@ public class Controller : MonoBehaviour
 
             index++;
         }
-
-        
     }
 
 
@@ -148,7 +140,9 @@ public class Controller : MonoBehaviour
     }
     public void CardUnhover(GameObject card)
     {
+
         if (_hover != card) return;
+        card.transform.SetParent(_data.GetCardParentVisu().transform);
         _hover = null;
     }
 
