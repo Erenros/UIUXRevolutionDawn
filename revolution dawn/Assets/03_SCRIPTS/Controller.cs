@@ -32,7 +32,7 @@ public class Controller : MonoBehaviour
     private void Start()
     {
         eventmanager.CarteHover += CardHover;
-        eventmanager.CarteUnhover += CardUnover;
+        eventmanager.CarteUnhover += CardUnhover;
 
         _mouse.action.performed += UpdateMousPos;
 
@@ -43,7 +43,7 @@ public class Controller : MonoBehaviour
     private void OnDestroy()
     {
         eventmanager.CarteHover -= CardHover;
-        eventmanager.CarteUnhover -= CardUnover;
+        eventmanager.CarteUnhover -= CardUnhover;
 
         _mouse.action.performed -= UpdateMousPos;
 
@@ -108,14 +108,12 @@ public class Controller : MonoBehaviour
     private void AddInv(GameObject obj)
     {
         Transform visu = _data.GetCardParentVisu().transform;
-        GameObject parent = new GameObject("ParentInv_" + (_data.GetInvCarte().Count+1));
 
-        parent.transform.SetParent(visu, false);
         obj.transform.SetParent(visu, false);
 
         Element_Inv element = new Element_Inv();
         element.obj = obj;
-        element.parent = parent;
+        element.position = _data.GetInvCarte().Count;
 
         _data.AddInv(element);
 
@@ -130,11 +128,8 @@ public class Controller : MonoBehaviour
         {
             float t = ecart * index;
             Vector3 posWorld = spline.transform.TransformPoint(spline.Spline.EvaluatePosition(t));
-
-            e.parent.transform.SetParent(visu, false);
-            e.parent.transform.position = posWorld;
-            e.parent.transform.rotation = Quaternion.Euler(0,0, -(ecart * index - 0.5f) * _data.GetRotaInvMult());
-            e.obj.GetComponent<Carte>().PositionMove(e.parent,true);
+            e.obj.GetComponent<Carte>().SetPosition(posWorld);
+            e.obj.GetComponent<Carte>().SetRotation(Quaternion.Euler(0, 0, -(ecart * index - 0.5f) * _data.GetRotaInvMult()));
 
             index++;
         }
@@ -151,9 +146,8 @@ public class Controller : MonoBehaviour
         _hover = card;
         card.transform.SetParent(_data.GetHoverParent().transform);
     }
-    public void CardUnover(GameObject card)
+    public void CardUnhover(GameObject card)
     {
-        card.transform.SetParent(_data.GetParent(card).transform);
         if (_hover != card) return;
         _hover = null;
     }
@@ -199,7 +193,7 @@ public class Controller : MonoBehaviour
             _draging = false;
             if (_DragCard.TryGetComponent<Carte>(out var c))
             {
-                c.Drop(_data.GetParent(c.gameObject));
+                c.Drop();
             }
             _DragCard = null;
         }

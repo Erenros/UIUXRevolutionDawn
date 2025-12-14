@@ -11,9 +11,9 @@ public class Carte : MonoBehaviour
     public string action;
 
     public TMP_Text _tmp_name;
-    public TMP_Text _tmp_type;
-    public TMP_Text _tmp_text;
-    public TMP_Text _tmp_action;
+    public TMP_Text _tmp_life;
+    public TMP_Text _tmp_attaque;
+    public TMP_Text _tmp_mana;
 
     [SerializeField] private Image _bordur;
 
@@ -37,11 +37,11 @@ public class Carte : MonoBehaviour
 
     private Vector2 _last_pos;
 
-    private GameObject _target_drop;
 
 
     private bool _select = false;
     private bool _move = false;
+    private bool _rota = false;
 
     private void Start()
     {
@@ -52,7 +52,7 @@ public class Carte : MonoBehaviour
     public void HoverEnter()
     {
         _bordur.color = _color_hover;
-        _anima.Play("Hover");
+        _anima.Play("hover");
         eventmanager.CarteHover?.Invoke(this.gameObject);
     }
 
@@ -60,7 +60,7 @@ public class Carte : MonoBehaviour
     {
         if (_select) return;
         _bordur.color = _def_color;
-        _anima.Play("Unhover");
+        _anima.Play("unhover");
         eventmanager.CarteUnhover?.Invoke(this.gameObject);
     }
 
@@ -75,12 +75,19 @@ public class Carte : MonoBehaviour
         _select = true;
         _last_pos = transform.position;
     }
-    public void Drop(GameObject target)
+    public void Drop(Vector3 new_pos,Quaternion new_rota)
     {
-        _target_drop = target;
         _bordur.color = _color_hover;
         _select = false;
-        PositionMove(target,true);
+        SetPosition(new_pos);
+        SetRotation(new_rota);
+    }
+    public void Drop()
+    {
+        _bordur.color = _color_hover;
+        _select = false;
+        _move = true;
+        _rota = true;
     }
 
     private void Update()
@@ -88,6 +95,7 @@ public class Carte : MonoBehaviour
         if (_select) RotaMove();
 
         if (_move) PositionMove();
+        if (_rota) RotationMove();
     }
 
     private void RotaMove()
@@ -104,22 +112,28 @@ public class Carte : MonoBehaviour
 
         transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(_target_rotation), Time.deltaTime * _rota_speed);
     }
-    public void PositionMove(GameObject pos, bool rota)
-    {
-        _target_pos = pos.transform.position;
-        if (rota) _rota_target = pos.transform.rotation;
-        _move = true;
-    }
-
+    
     public void PositionMove()
     {
         transform.position = Vector3.Lerp(transform.position, _target_pos, Time.deltaTime * _move_speed);
-        transform.rotation = Quaternion.Lerp(transform.rotation, _rota_target, Time.deltaTime * _rota_speed);
         if (Vector3.Distance(transform.position, _target_pos) < 0.1)
-        {
-            if (_target_drop != null) this.transform.SetParent(_target_drop.transform);
-            _target_drop = null;
             _move = false;
-        }
+    }
+
+    public void RotationMove()
+    {
+        transform.rotation = Quaternion.Lerp(transform.rotation, _rota_target, Time.deltaTime * _rota_speed); 
+        if (Quaternion.Dot(transform.rotation, _rota_target) < 0.1)
+            _rota = false;
+    }
+
+    public void SetPosition(Vector3 pos)
+    {
+        _target_pos = pos;
+
+    }
+    public void SetRotation(Quaternion rota)
+    {
+        _rota_target = rota;
     }
 }
