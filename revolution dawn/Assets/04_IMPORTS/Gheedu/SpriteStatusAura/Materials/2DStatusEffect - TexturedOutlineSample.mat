@@ -154,7 +154,7 @@ Material:
     - _Outline_Threshold: 0.5
     - _OverrideColorValue: 0
     - _OverrideSpriteColor: 0
-    - _PixelsPerUnit: 10
+    - _PixelsPerUnit: 1
     - _Rotation: 0
     - _SaturateSprite: 1
     - _SofteningNoiseRotation: 10
