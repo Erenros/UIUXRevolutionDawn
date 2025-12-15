@@ -16,6 +16,7 @@ public class Carte : MonoBehaviour
     public TMP_Text _tmp_attaque;
     public TMP_Text _tmp_mana;
 
+    [SerializeField] private Image _persso;
     [SerializeField] private Image _bordur;
 
     [SerializeField] private Color _color_hover;
@@ -40,6 +41,8 @@ public class Carte : MonoBehaviour
     private Quaternion _memori_rota_target;
 
     private Vector2 _last_pos;
+
+    private GameObject _parent;
 
 
 
@@ -75,7 +78,6 @@ public class Carte : MonoBehaviour
         _anima.Play("unhover");
         eventmanager.CarteUnhover?.Invoke(this.gameObject);
     }
-
     public void Select()
     {
 
@@ -85,20 +87,28 @@ public class Carte : MonoBehaviour
     {
         
         _rota_target = Quaternion.Euler(0, 0, 0);
+        _anima.Play("unhover");
         _bordur.color = _color_select;
         _select = true;
         _move = false;
         _rota = false;
         _last_pos = transform.position;
+        DesactiveRay();
     }
 
     public void Drop()
     {
-        _bordur.color = _color_hover;
+        _bordur.color = _def_color;
         _rota_target = _memori_rota_target;
         _select = false;
         _move = true;
         _rota = true;
+        ActiveRay();
+    }
+    public void SetParent(GameObject parent)
+    {
+        _parent = parent;
+        _target_pos = _parent.transform.position;
     }
 
     private void Update()
@@ -128,7 +138,15 @@ public class Carte : MonoBehaviour
     {
         transform.position = Vector3.Lerp(transform.position, _target_pos, Time.deltaTime * _move_speed);
         if (Vector3.Distance(transform.position, _target_pos) < 0.1)
+        {
             _move = false;
+            if (_parent != null)
+            {
+                transform.SetParent(_parent.transform);
+                _move = false;
+            }
+
+        }
     }
 
     public void RotationMove()
@@ -149,5 +167,19 @@ public class Carte : MonoBehaviour
         _rota_target = rota;
         _memori_rota_target = rota;
         _rota = true;
+    }
+    
+    public void MoveToParent(GameObject parent_moving)
+    {
+        transform.SetParent(parent_moving.transform);
+        Drop();
+    }
+    public void ActiveRay()
+    {
+        _persso.raycastTarget = true;
+    }
+    public void DesactiveRay()
+    {
+        _persso.raycastTarget = false;
     }
 }

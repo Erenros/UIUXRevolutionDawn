@@ -6,7 +6,7 @@ using UnityEngine.Splines;
 public struct Element_Inv
 {
     public GameObject obj;
-    public int position;
+    public GameObject parent;
 }
 public struct Recup_card
 {
@@ -48,14 +48,14 @@ public class Model : MonoBehaviour
     public void SetMoney(int money) { _money = money; }
 
     public void AddInv(Element_Inv card) { _card_in_inv.Add(card);}
-    public int GetParent(GameObject card) 
+    public GameObject GetParent(GameObject card) 
     { 
         foreach(var e in _card_in_inv)
         {
-            if (e.obj == card) return e.position;
+            if (e.obj == card) return e.parent;
         }
         Debug.Log("erreur de retour");
-        return 0; 
+        return null; 
     }
     public void RemoveInv(Element_Inv card) { _card_in_inv.Remove(card);}
     public void SetInv(List<Element_Inv> newInv) { _card_in_inv = newInv;}

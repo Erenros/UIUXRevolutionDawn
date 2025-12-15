@@ -233,7 +233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -322,14 +322,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41cf0f3a28292b140a553e0368a97bb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  name: 
-  type: 
-  text: 
-  action: 
+  _name: 
+  _life: 
+  _attaque: 
+  _mana: 
   _tmp_name: {fileID: 5821277856328616615}
   _tmp_life: {fileID: 7652213258435666935}
   _tmp_attaque: {fileID: 5252364450553396831}
   _tmp_mana: {fileID: 7988309833767922120}
+  _persso: {fileID: 3515026935418595877}
   _bordur: {fileID: 4584963598551316254}
   _color_hover: {r: 0.8301887, g: 0.37411216, b: 0.044381097, a: 1}
   _color_select: {r: 0.24274503, g: 0.76729554, b: 0.19061732, a: 1}
@@ -657,7 +658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -769,7 +770,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -979,7 +980,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0.7868328, b: 1, a: 1}
+  m_Color: {r: 0, g: 0.54997826, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

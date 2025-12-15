@@ -17,7 +17,8 @@ public class Controller : MonoBehaviour
     [SerializeField] private int _drag_distance;
 
     private GameObject _hover;
-    private GameObject _DragCard;
+    private GameObject _drag_card;
+
     private Vector2 _mousePos;
     private Vector2 _distannce_drag;
 
@@ -34,6 +35,9 @@ public class Controller : MonoBehaviour
         eventmanager.CarteHover += CardHover;
         eventmanager.CarteUnhover += CardUnhover;
 
+        eventmanager.AreaHover += AreaHover;
+        eventmanager.AreaUnhover += AreaUnhover;
+
         _mouse.action.performed += UpdateMousPos;
 
         _click.action.started += Click;
@@ -44,6 +48,9 @@ public class Controller : MonoBehaviour
     {
         eventmanager.CarteHover -= CardHover;
         eventmanager.CarteUnhover -= CardUnhover;
+
+        eventmanager.AreaHover -= AreaHover;
+        eventmanager.AreaUnhover -= AreaUnhover;
 
         _mouse.action.performed -= UpdateMousPos;
 
@@ -70,9 +77,9 @@ public class Controller : MonoBehaviour
                 if (Mathf.Abs(Vector2.Distance(_mousePos, _distannce_drag)) > _drag_distance)
                 DragCard();
         }
-        if (_DragCard != null)
+        if (_drag_card != null)
         {
-            _DragCard.transform.position = _mousePos;
+            _drag_card.transform.position = _mousePos;
         }
     }
 
@@ -101,12 +108,14 @@ public class Controller : MonoBehaviour
     private void AddInv(GameObject obj)
     {
         Transform visu = _data.GetCardParentVisu().transform;
+        GameObject parent = new GameObject("ParentInv_" + (_data.GetInvCarte().Count + 1));
 
+        parent.transform.SetParent(visu, false);
         obj.transform.SetParent(visu, false);
 
         Element_Inv element = new Element_Inv();
         element.obj = obj;
-        element.position = _data.GetInvCarte().Count;
+        element.parent = parent;
 
         _data.AddInv(element);
     }
@@ -122,8 +131,16 @@ public class Controller : MonoBehaviour
         {
             float t = ecart * index;
             Vector3 posWorld = spline.transform.TransformPoint(spline.Spline.EvaluatePosition(t));
-            e.obj.GetComponent<Carte>().SetPosition(posWorld);
-            e.obj.GetComponent<Carte>().SetRotation(Quaternion.Euler(0, 0, -(ecart * index - 0.5f) * _data.GetRotaInvMult()));
+
+            e.parent.transform.position = posWorld;
+            e.parent.transform.rotation = Quaternion.Euler(0, 0, -(ecart * index - 0.5f) * _data.GetRotaInvMult());
+
+
+            Carte c = e.obj.GetComponent<Carte>();
+            c.SetParent(e.parent);
+            c.MoveToParent(_data.GetCardParentVisu());
+            c.SetRotation(Quaternion.Euler(0, 0, -(ecart * index - 0.5f) * _data.GetRotaInvMult()));
+
 
             index++;
         }
@@ -143,6 +160,7 @@ public class Controller : MonoBehaviour
 
         if (_hover != card) return;
         card.transform.SetParent(_data.GetCardParentVisu().transform);
+        card.transform.SetParent(_data.GetParent(card).transform);
         _hover = null;
     }
 
@@ -169,15 +187,16 @@ public class Controller : MonoBehaviour
     {
         if(_hover == null) return; 
         _draging = true;
-        _DragCard = _hover;
-        _DragCard.transform.SetParent(_data.GetCardMove().transform);
-        if (_DragCard.TryGetComponent<Carte>(out var c))
+        _drag_card = _hover;
+
+        _drag_card.transform.SetParent(_data.GetCardMove().transform);
+        if (_drag_card.TryGetComponent<Carte>(out var c))
             c.Drag();
 
     }
     private void DropCard()
     {
-        if(_DragCard == null) return;
+        if(_drag_card == null) return;
         if (VerifDropPos())
         {
 
@@ -185,16 +204,23 @@ public class Controller : MonoBehaviour
         else
         {
             _draging = false;
-            if (_DragCard.TryGetComponent<Carte>(out var c))
-            {
+            if (_drag_card.TryGetComponent<Carte>(out var c))
                 c.Drop();
-            }
-            _DragCard = null;
+            _drag_card = null;
         }
     }
     private bool VerifDropPos()
     {
         return false;
     }
-        
+
+    public void AreaHover(GameObject area)
+    {
+        Debug.Log("enter zone hover");
+    }
+    public void AreaUnhover(GameObject area)
+    {
+        Debug.Log("exit zone hover");
+    }
+
 }
