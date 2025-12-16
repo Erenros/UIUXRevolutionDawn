@@ -6,6 +6,7 @@ public class Area : MonoBehaviour
 {
     [SerializeField] private TypePos _TypePos;
     [SerializeField] private bool _zone_lock = false;
+    [SerializeField] private bool _zone_ennemie = false;
 
     [SerializeField] private Image _lock_visu;
     [SerializeField] private Image _effect_visu;
@@ -21,6 +22,7 @@ public class Area : MonoBehaviour
 
     public bool GetFree(TypePos cardTypePos)
     {
+        if (_zone_ennemie) return false;
         if (_zone_lock) return false;
         if (_carte_in != null) return false;
 

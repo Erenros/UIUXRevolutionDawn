@@ -28,7 +28,7 @@ public class Controller : MonoBehaviour
     private int _index = 0;
 
     private bool _click_check = false;
-    private bool _player_turn = false;
+    private bool _player_turn = true;
 
 
 
@@ -87,8 +87,9 @@ public class Controller : MonoBehaviour
     }
 
     public void AddCard()
-    {
-        GameObject newobj = Instantiate(_data.GetCardPrefab());
+	{
+		if (_data.GetInvCarte().Count >= _data.GetHandMax()) return;
+		GameObject newobj = Instantiate(_data.GetCardPrefab());
         newobj.name = $"{ _index}";
         if (newobj.TryGetComponent<Carte>(out var compo))
         {

@@ -650,7 +650,7 @@ GameObject:
   - component: {fileID: 628017191}
   - component: {fileID: 628017190}
   m_Layer: 0
-  m_Name: Data card
+  m_Name: Data
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -668,8 +668,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 196d97c78b1725740b6d02288c2c526b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _life: 3
-  _money: 0
+  _life_p: 3
+  _life_e: 3
+  _mana_p: 0
+  _mana_e: 0
+  _hand_max: 10
+  _time_to_play: 10
   _rota_inv_multi: 100
   _card_in_plat: []
   _card_prefab: {fileID: 1171498641406038313, guid: 31c03df4c963c9145a278bdce7ec915a, type: 3}
@@ -736,6 +740,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 679721985}
+  - component: {fileID: 679721986}
   m_Layer: 0
   m_Name: Controller turn
   m_TagString: Untagged
@@ -758,6 +763,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &679721986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679721984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddde124bee1ac1f4da1e7a14dd570d1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &692527415
 GameObject:
   m_ObjectHideFlags: 0
@@ -954,37 +971,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &882259056
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 882259057}
-  m_Layer: 0
-  m_Name: Data turn
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &882259057
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 882259056}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 676.20856, y: 346.61838, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1352,6 +1338,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1490474326}
     m_Modifications:
+    - target: {fileID: 591246801285030838, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 935058212138208064, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1046333618269043470, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1432,9 +1426,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1631994939981342039, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1829794740478905195, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670489971485524815, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3500138051029419350, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5965585961076709925, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7514001309197141066, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8280787722063619339, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
       propertyPath: m_Name
       value: Plateau
+      objectReference: {fileID: 0}
+    - target: {fileID: 8361170667990745553, guid: 397e72083af9e0e469d7a3df98472f8f, type: 3}
+      propertyPath: _zone_ennemie
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1550,4 +1572,3 @@ SceneRoots:
   - {fileID: 1314453795}
   - {fileID: 628017191}
   - {fileID: 679721985}
-  - {fileID: 882259057}

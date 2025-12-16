@@ -339,6 +339,8 @@ MonoBehaviour:
   _rota_speed: 10
   _move_speed: 10
   _anima: {fileID: 9021441309020293828}
+  _capa: 0
+  _TypePos: 0
 --- !u!114 &1185593405165038731
 MonoBehaviour:
   m_ObjectHideFlags: 0

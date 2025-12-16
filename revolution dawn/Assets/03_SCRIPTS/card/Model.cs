@@ -1,14 +1,17 @@
 using NUnit.Framework;
 using System.Collections.Generic;
-using UnityEditor.Build.Content;
 using UnityEngine;
 using UnityEngine.Splines;
 
 
 public class Model : MonoBehaviour
 {
-    [SerializeField] private int _life= 3;
-    [SerializeField] private int _money = 0;
+    [SerializeField] private int _life_p = 3;
+    [SerializeField] private int _life_e = 3;
+    [SerializeField] private int _mana_p = 0;
+    [SerializeField] private int _mana_e = 0;
+    [SerializeField] private int _hand_max = 5;
+    [SerializeField] private float _time_to_play = 10;
     [SerializeField] private float _rota_inv_multi = 100;
     [SerializeField] private List<Element_Inv> _card_in_inv = new();
     [SerializeField] private List<GameObject> _card_in_plat = new();
@@ -19,21 +22,25 @@ public class Model : MonoBehaviour
     [SerializeField] private GameObject _hover_parent;
 
 
-    public int GetLife() {  return _life; }
-    public int GetMoney() { return _money; }
+    public int GetLifeP() {  return _life_p; }
+    public int GetLifeE() { return _life_p; }
+    public int GetManaP() { return _mana_p; }
+    public int GetManaE() { return _mana_p; }
+    public int GetHandMax() { return _hand_max; }
+    public float GetTimeToPlay() { return _time_to_play; }
 
     public float GetRotaInvMult() {  return _rota_inv_multi; }
     public List<Element_Inv> GetInvCarte() { return _card_in_inv; }
 
-    public void AddLife(int life) { _life += life; }
-    public void AddLife() { _life += 1; }
-    public void RemoveLife(int life) { _life -= life; if (_life < 0) _life = 0; }
-    public void RemoveLife() { _life -= 1; if (_life < 0) _life = 0; }
-    public void SetLife(int life) { _life = life; }
+    public void AddLife(int life) { _life_p += life; }
+    public void AddLife() { _life_p += 1; }
+    public void RemoveLife(int life) { _life_p -= life; if (_life_p < 0) _life_p = 0; }
+    public void RemoveLife() { _life_p -= 1; if (_life_p < 0) _life_p = 0; }
+    public void SetLife(int life) { _life_p = life; }
 
-    public void AddMoney(int money) { _money += money; }
-    public void RemoveMoney(int money) { _money -= money; if (_money < 0) _money = 0; }
-    public void SetMoney(int money) { _money = money; }
+    public void AddMoney(int money) { _mana_p += money; }
+    public void RemoveMoney(int money) { _mana_p -= money; if (_mana_p < 0) _mana_p = 0; }
+    public void SetMoney(int money) { _mana_p = money; }
 
     public void AddInv(Element_Inv card) { _card_in_inv.Add(card);}
     public GameObject GetParent(GameObject card) 

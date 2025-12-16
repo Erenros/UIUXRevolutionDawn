@@ -10,6 +10,8 @@ public static class eventmanager
     public static Action<Area> AreaHover;
     public static Action<Area> AreaUnhover;
 
+    public static Action NextTurnPress;
+
     public static Action<int, int> AddCard;
     public static Action<GameObject> DestroyCard;
 
