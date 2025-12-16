@@ -1,16 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum Type
-{
-    cac,
-    mid,
-    lon
-}
 
 public class Area : MonoBehaviour
 {
-    [SerializeField] private Type _type;
+    [SerializeField] private TypePos _TypePos;
     [SerializeField] private bool _zone_lock = false;
 
     [SerializeField] private Image _lock_visu;
@@ -23,15 +17,15 @@ public class Area : MonoBehaviour
         return _carte_in;
     }
 
-    public bool GetFree(Type cardType)
+    public bool GetFree(TypePos cardTypePos)
     {
         if (_zone_lock) return false;
         if (_carte_in == null) return true;
 
         return
-            cardType == Type.mid ||
-            (cardType == Type.lon && (int)_type > 0) ||
-            (cardType == Type.cac && (int)_type < 2);
+            cardTypePos == TypePos.mid ||
+            (cardTypePos == TypePos.lon && (int)_TypePos > 0) ||
+            (cardTypePos == TypePos.cac && (int)_TypePos < 2);
     }
     public void Hover()
     {

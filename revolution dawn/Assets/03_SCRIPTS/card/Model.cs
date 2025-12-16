@@ -3,21 +3,8 @@ using System.Collections.Generic;
 using UnityEditor.Build.Content;
 using UnityEngine;
 using UnityEngine.Splines;
-public struct Element_Inv
-{
-    public GameObject obj;
-    public GameObject parent;
-}
-public struct Recup_card
-{
-    int id;
-    string name;
-    string background;
-    string description;
-    int life;
-    int attaque;
-    int mana;
-}
+
+
 public class Model : MonoBehaviour
 {
     [SerializeField] private int _life= 3;

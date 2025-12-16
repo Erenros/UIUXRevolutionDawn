@@ -30,6 +30,10 @@ public class Carte : MonoBehaviour
 
     [SerializeField] private Animator _anima;
 
+    [SerializeField] private Capa _capa = Capa.None;
+
+    [SerializeField] private TypePos _TypePos = TypePos.mid;
+
 
     private Color _def_color;
 
@@ -46,43 +50,61 @@ public class Carte : MonoBehaviour
 
 
 
+
+
     private bool _select;
     private bool _move;
     private bool _rota;
+    private bool _lock = false;
 
+
+    public Carte()
+    {
+        _select = false;
+        _move = false;
+        _rota = false;
+    }
     private void Start()
     {
         _def_color = _bordur.color;
     }
-    public Carte()
+    private void Update()
     {
-        _select = false ;
-        _move = false ;
-        _rota = false ;
-    }
-    
+        if (_select) RotaMoveMouse();
 
+        if (_move) PositionMove();
+        if (_rota) RotationMove();
+    }
+    public bool GetLock()
+    {
+        return _lock ;
+    }
     public void HoverEnter()
+    {
+        eventmanager.CarteHover?.Invoke(this);
+    }
+    public void ReturnHoverEnter()
     {
         _bordur.color = _color_hover;
         _rota_target = Quaternion.Euler(0, 0, 0);
         _anima.Play("hover");
-        eventmanager.CarteHover?.Invoke(this.gameObject);
     }
-
     public void HoverExit()
     {
         if (_select) return;
+        eventmanager.CarteUnhover?.Invoke(this);
+    }
+    public void ReturnHoverExit()
+    {
         _bordur.color = _def_color;
         _rota_target = _memori_rota_target;
         _anima.Play("unhover");
-        eventmanager.CarteUnhover?.Invoke(this.gameObject);
+
     }
     public void Select()
     {
 
     }
-
     public void Drag()
     {
         
@@ -95,7 +117,6 @@ public class Carte : MonoBehaviour
         _last_pos = transform.position;
         DesactiveRay();
     }
-
     public void Drop()
     {
         _bordur.color = _def_color;
@@ -110,16 +131,7 @@ public class Carte : MonoBehaviour
         _parent = parent;
         _target_pos = _parent.transform.position;
     }
-
-    private void Update()
-    {
-        if (_select) RotaMove();
-
-        if (_move) PositionMove();
-        if (_rota) RotationMove();
-    }
-
-    private void RotaMove()
+    private void RotaMoveMouse()
     {
         Vector2 pos = transform.position;
         Vector2 diff = (_last_pos - pos);
@@ -133,7 +145,6 @@ public class Carte : MonoBehaviour
 
         transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.Euler(_target_rotation), Time.deltaTime * _rota_speed);
     }
-    
     public void PositionMove()
     {
         transform.position = Vector3.Lerp(transform.position, _target_pos, Time.deltaTime * _move_speed);
@@ -148,14 +159,12 @@ public class Carte : MonoBehaviour
 
         }
     }
-
     public void RotationMove()
     {
         transform.rotation = Quaternion.Lerp(transform.rotation, _rota_target, Time.deltaTime * _rota_speed); 
         if (Quaternion.Dot(transform.rotation, _rota_target) < 0.1)
             _rota = false;
     }
-
     public void SetPosition(Vector3 pos)
     {
         _target_pos = pos;
@@ -168,10 +177,9 @@ public class Carte : MonoBehaviour
         _memori_rota_target = rota;
         _rota = true;
     }
-    
     public void MoveToParent(GameObject parent_moving)
     {
-        transform.SetParent(parent_moving.transform);
+        SetParent(parent_moving);
         Drop();
     }
     public void ActiveRay()
@@ -181,5 +189,17 @@ public class Carte : MonoBehaviour
     public void DesactiveRay()
     {
         _persso.raycastTarget = false;
+    }
+    public TypePos GetTypePosCard()
+    {
+        return _TypePos;
+    }
+    public void HoverArea()
+    {
+        // effect visu
+    }
+    public void UnhoverArea()
+    {
+        // effect visu
     }
 }
