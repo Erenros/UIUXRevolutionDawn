@@ -20,6 +20,7 @@ public class Controller : MonoBehaviour
     private GameObject _drag_card;
     private GameObject _area_hover;
     private Carte _s_drag;
+    private Area _area_target;
 
     private Vector2 _mousePos;
     private Vector2 _distannce_drag;
@@ -27,6 +28,7 @@ public class Controller : MonoBehaviour
     private int _index = 0;
 
     private bool _click_check = false;
+    private bool _player_turn = false;
 
 
 
@@ -138,8 +140,7 @@ public class Controller : MonoBehaviour
 
 
             Carte c = e.obj.GetComponent<Carte>();
-            c.SetParent(e.parent);
-            c.MoveToParent(_data.GetCardParentVisu());
+            c.MoveToParent(e.parent);
             c.SetRotation(Quaternion.Euler(0, 0, -(ecart * index - 0.5f) * _data.GetRotaInvMult()));
 
 
@@ -161,7 +162,7 @@ public class Controller : MonoBehaviour
     public void CardUnhover(Carte card)
     {
 
-        if (_hover != card) return;
+        if (_hover != card.gameObject) return;
         card.transform.SetParent(_data.GetCardParentVisu().transform);
         card.transform.SetParent(_data.GetParent(card.gameObject).transform);
         card.ReturnHoverExit();
@@ -170,6 +171,7 @@ public class Controller : MonoBehaviour
 
     private void Click(InputAction.CallbackContext ctx)
     {
+        if (!_player_turn) return;
         if (_hover == null) return;
         if (_s_drag.GetLock()) return;
         _click_check = true;
@@ -203,9 +205,10 @@ public class Controller : MonoBehaviour
     private void DropCard()
     {
         if(_drag_card == null) return;
-        if (VerifDropPos())
+        if (_area_hover != null)
         {
-
+            DropArea();
+            _drag_card = null;
         }
         else
         {
@@ -214,24 +217,38 @@ public class Controller : MonoBehaviour
             _drag_card = null;
         }
     }
-    private bool VerifDropPos()
-    {
-        return false;
-    }
 
-    public void AreaHover(GameObject area)
+    public void AreaHover(Area area)
     {
-        Area s_area = area.GetComponent<Area>();
-        if (!s_area.GetFree(_s_drag.GetTypePosCard())) return;
-        _area_hover = area;
+        if (_s_drag == null) return;
+        if (!area.GetFree(_s_drag.GetTypePosCard()))
+            return;
+        _area_target = area;
+        _area_hover = area.gameObject;
         _s_drag.HoverArea();
 
     }
-    public void AreaUnhover(GameObject area)
+    public void AreaUnhover(Area area)
     {
-        if (area != _area_hover) return;
-        _area_hover = null;
+        if (_s_drag == null) return;
+        if (area != _area_target) return;
+        _area_hover = null; 
+        _area_target = null;
         _s_drag.UnhoverArea();
+    }
+
+    public void DropArea()
+    {
+        _area_target.DropCard(_s_drag);
+        _s_drag.MoveToParent(_area_hover);
+        _s_drag.Drop();
+        _s_drag.Lock();
+        _s_drag.SetRotation(Quaternion.identity);
+        _data.AddCardInPlat(_s_drag.gameObject);
+        Element_Inv e = _data.GetElement(_s_drag.gameObject);
+        _data.RemoveInv(e);
+        Destroy(e.parent);
+        UpdateInv();
     }
 
 }

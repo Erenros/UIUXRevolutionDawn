@@ -10,17 +10,19 @@ public class Area : MonoBehaviour
     [SerializeField] private Image _lock_visu;
     [SerializeField] private Image _effect_visu;
 
-    private GameObject _carte_in;
+    private Carte _carte_in;
 
-    public GameObject GetCardInZone()
+    public Carte GetCardInZone()
     {
         return _carte_in;
     }
 
+    public void DropCard(Carte card) { _carte_in = card; }
+
     public bool GetFree(TypePos cardTypePos)
     {
         if (_zone_lock) return false;
-        if (_carte_in == null) return true;
+        if (_carte_in != null) return false;
 
         return
             cardTypePos == TypePos.mid ||
@@ -29,10 +31,10 @@ public class Area : MonoBehaviour
     }
     public void Hover()
     {
-        eventmanager.AreaHover?.Invoke(this.gameObject);
+        eventmanager.AreaHover?.Invoke(this);
     }
     public void Unhover()
     {
-        eventmanager.AreaUnhover?.Invoke(this.gameObject);
+        eventmanager.AreaUnhover?.Invoke(this);
     }
 }

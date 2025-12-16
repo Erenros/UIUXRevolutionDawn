@@ -81,7 +81,8 @@ public class Carte : MonoBehaviour
     }
     public void HoverEnter()
     {
-        eventmanager.CarteHover?.Invoke(this);
+        if (!_lock) eventmanager.CarteHover?.Invoke(this);
+        else HoverLock();
     }
     public void ReturnHoverEnter()
     {
@@ -89,10 +90,16 @@ public class Carte : MonoBehaviour
         _rota_target = Quaternion.Euler(0, 0, 0);
         _anima.Play("hover");
     }
+    public void HoverLock()
+    {
+        // effect visu
+    }
     public void HoverExit()
     {
         if (_select) return;
-        eventmanager.CarteUnhover?.Invoke(this);
+        if (!_lock) eventmanager.CarteUnhover?.Invoke(this);
+        else UnhoverLock();
+
     }
     public void ReturnHoverExit()
     {
@@ -100,6 +107,10 @@ public class Carte : MonoBehaviour
         _rota_target = _memori_rota_target;
         _anima.Play("unhover");
 
+    }
+    public void UnhoverLock()
+    {
+        // effect visuel 
     }
     public void Select()
     {
@@ -201,5 +212,11 @@ public class Carte : MonoBehaviour
     public void UnhoverArea()
     {
         // effect visu
+    }
+
+
+    public void Lock()
+    {
+        _lock = true;
     }
 }
