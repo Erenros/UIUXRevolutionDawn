@@ -334,8 +334,8 @@ MonoBehaviour:
   _bordur: {fileID: 4584963598551316254}
   _color_hover: {r: 0.8301887, g: 0.37411216, b: 0.044381097, a: 1}
   _color_select: {r: 0.24274503, g: 0.76729554, b: 0.19061732, a: 1}
-  _multi_mouve_x: 2
-  _multi_mouve_y: 10
+  _multi_mouve_x: 3
+  _multi_mouve_y: 5
   _rota_speed: 10
   _move_speed: 10
   _anima: {fileID: 9021441309020293828}

@@ -6,7 +6,7 @@ using UnityEngine.Splines;
 using UnityEngine.UI;
 using static UnityEngine.Rendering.DebugUI;
 
-public class Controller : MonoBehaviour
+public class ControllerCard : MonoBehaviour
 {
     [SerializeField] private InputActionReference _mouse;
     [SerializeField] private InputActionReference _click;
@@ -250,6 +250,11 @@ public class Controller : MonoBehaviour
         _data.RemoveInv(e);
         Destroy(e.parent);
         UpdateInv();
+    }
+
+    public void SetPlayerTurn(bool player_turn)
+    {
+        _player_turn = player_turn;
     }
 
 }
