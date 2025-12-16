@@ -124,7 +124,7 @@ Material:
     - _BlurInstance_negX_zeroY: 1
     - _BlurInstance_posX_negY: 1
     - _BlurInstance_posX_posY: 1
-    - _BlurInstance_posX_zeroY: 1
+    - _BlurInstance_posX_zeroY: 0
     - _BlurInstance_zeroX_negY: 1
     - _BlurInstance_zeroX_posY: 1
     - _BlurInstancesSpacing: 1
@@ -150,7 +150,7 @@ Material:
     - _OutlineSofteningNoiseSpeed: 0
     - _OutlineSoftness: 0
     - _OutlineThickness: 1.6
-    - _OutlineThreshold: 0
+    - _OutlineThreshold: 0.1
     - _Outline_Threshold: 0.5
     - _OverrideColorValue: 0
     - _OverrideSpriteColor: 0
@@ -199,7 +199,7 @@ Material:
     - _1X_2: {r: 1, g: 0, b: 0, a: 0}
     - _1X_3: {r: -1, g: -1, b: 0, a: 0}
     - _1X_4: {r: 1, g: -1, b: 0, a: 0}
-    - _Color: {r: 4, g: 2.1960783, b: 0, a: 1}
+    - _Color: {r: 3.9533498, g: 2.1704664, b: 0, a: 0}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
     - _OutlineColor: {r: 2.9960785, g: 2.9960785, b: 2.9960785, a: 1}
     - _OutlinePosition: {r: 0, g: 0, b: 0, a: 0}
