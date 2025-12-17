@@ -172,7 +172,6 @@ public class ControllerCard : MonoBehaviour
 
     private void Click(InputAction.CallbackContext ctx)
     {
-        Debug.Log($"{_data.Getrest()}");
         if (!_player_turn) return;
         if (_hover == null) return;
         if (_s_drag.GetLock()) return;

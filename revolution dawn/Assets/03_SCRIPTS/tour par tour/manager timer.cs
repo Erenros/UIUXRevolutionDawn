@@ -4,8 +4,7 @@ using UnityEngine.UI;
 public class managertimer : MonoBehaviour
 {
     [SerializeField] private Image _image;
-    [SerializeField] private Color _color_normale;
-    [SerializeField] private Color _color_danger;
+    [SerializeField] private Gradient _gradient;
     private bool _active = false;
     private float _full_time;
     private float _timer;
@@ -13,15 +12,13 @@ public class managertimer : MonoBehaviour
     public void UpdateBar()
     {
         float t = _timer/_full_time;
-        if (t < 0.2)
-            _image.color = _color_danger;
-        else
-            _image.color = _color_normale;
+        _image.color = _gradient.Evaluate(t);
         _image.fillAmount = t;
     }
 
     public void Init(float f)
     {
+        Debug.Log("start time");
         _active = true;
         _full_time = f;
         _timer = f;
