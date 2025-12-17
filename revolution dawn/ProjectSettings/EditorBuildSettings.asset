@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/01_SCENES/old.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/01_SCENES/MainMenu.unity
+    guid: 230d4da81661832429c0b30c127938ad
+  - enabled: 1
+    path: Assets/01_SCENES/new.unity
+    guid: 6fe1d74f4ed1f2b4eb4970723dd38155
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 998506eae8d6d4d459c8b8aa104f53c1, type: 3}
   m_UseUCBPForAssetBundles: 0
