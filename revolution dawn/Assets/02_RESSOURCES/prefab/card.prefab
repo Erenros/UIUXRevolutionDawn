@@ -322,14 +322,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41cf0f3a28292b140a553e0368a97bb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _name: 
-  _life: 
-  _attaque: 
-  _mana: 
-  _tmp_name: {fileID: 5821277856328616615}
-  _tmp_life: {fileID: 7652213258435666935}
-  _tmp_attaque: {fileID: 5252364450553396831}
-  _tmp_mana: {fileID: 7988309833767922120}
+  carde_type: {fileID: 0}
+  tmp_name: {fileID: 5821277856328616615}
+  tmp_life: {fileID: 7652213258435666935}
+  tmp_attaque: {fileID: 5252364450553396831}
+  tmp_mana: {fileID: 7988309833767922120}
   _persso: {fileID: 3515026935418595877}
   _bordur: {fileID: 4584963598551316254}
   _color_hover: {r: 0.8301887, g: 0.37411216, b: 0.044381097, a: 1}

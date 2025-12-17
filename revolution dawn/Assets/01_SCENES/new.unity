@@ -971,6 +971,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 196d97c78b1725740b6d02288c2c526b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _card_model:
+  - {fileID: 11400000, guid: 71f1fbfb462230c4d886287c8cc1ecfd, type: 2}
+  - {fileID: 11400000, guid: 26bff8d56b13dd64bb53952b46d6450b, type: 2}
   _life_p: 3
   _life_e: 3
   _mana: 2
@@ -3210,11 +3213,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7939875814096019066, guid: 3544e303f015cab4abbae206a97cd519, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.000030517578
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7939875814096019066, guid: 3544e303f015cab4abbae206a97cd519, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.8065796
+      value: 0.80651855
       objectReference: {fileID: 0}
     - target: {fileID: 7939875814096019066, guid: 3544e303f015cab4abbae206a97cd519, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

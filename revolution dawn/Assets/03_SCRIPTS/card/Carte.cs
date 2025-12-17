@@ -6,15 +6,12 @@ using UnityEngine.UI;
 
 public class Carte : MonoBehaviour
 {
-    public string _name;
-    public int _life;
-    public int _attaque;
-    public int _mana;
+    [SerializeField] public CardType carde_type;
 
-    public TMP_Text _tmp_name;
-    public TMP_Text _tmp_life;
-    public TMP_Text _tmp_attaque;
-    public TMP_Text _tmp_mana;
+    public TMP_Text tmp_name;
+    public TMP_Text tmp_life;
+    public TMP_Text tmp_attaque;
+    public TMP_Text tmp_mana;
 
     [SerializeField] private Image _persso;
     [SerializeField] private Image _bordur;
@@ -218,5 +215,10 @@ public class Carte : MonoBehaviour
     public void Lock()
     {
         _lock = true;
+    }
+
+    public void SetPersso(Sprite p)
+    {
+        _persso.sprite = p;
     }
 }

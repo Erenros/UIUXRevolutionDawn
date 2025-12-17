@@ -6,6 +6,7 @@ using UnityEngine.Splines;
 
 public class Model : MonoBehaviour
 {
+    [SerializeField] private List<CardType> _card_model;
     [SerializeField] private int _life_p = 3;
     [SerializeField] private int _life_e = 3;
     [SerializeField] private int _mana = 2;
@@ -22,7 +23,8 @@ public class Model : MonoBehaviour
 
     private int _mana_rest = 0;
 
-
+    public int GetSizeModel() { return _card_model.Count; }
+    public CardType GetModelCard(int index) { return _card_model[index]; }
     public int GetLifeP() {  return _life_p; }
     public int GetLifeE() { return _life_p; }
     public int GetMana() { return _mana; }

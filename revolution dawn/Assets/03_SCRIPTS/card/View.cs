@@ -10,11 +10,12 @@ public class View : MonoBehaviour
     {
         if (c.TryGetComponent<Carte>(out var compo))
         {
-            compo._tmp_name.text =$"{ compo._name}";
-            compo._tmp_life.text = $"{compo._life}";
-            compo._tmp_attaque.text = $"{compo._attaque}";
-            compo._tmp_mana.text = $"{compo._mana}";
-
+            compo.SetPersso(compo.carde_type.GetPersso());
+            compo.tmp_name.text =$"{ compo.carde_type.GetName()}";
+            compo.tmp_life.text = $"{compo.carde_type.GetLife()}";
+            compo.tmp_attaque.text = $"{compo.carde_type.GetAtt()}";
+            compo.tmp_mana.text = $"{compo.carde_type.GetMana()}";
+            
             return c;
         }
         else

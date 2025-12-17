@@ -90,23 +90,15 @@ public class ControllerCard : MonoBehaviour
 	{
 		if (_data.GetInvCarte().Count >= _data.GetHandMax()) return;
 		GameObject newobj = Instantiate(_data.GetCardPrefab());
-        newobj.name = $"{ _index}";
-        if (newobj.TryGetComponent<Carte>(out var compo))
+        // new create card
+        if (newobj.TryGetComponent<Carte>(out var s))
         {
-            _index++;
-            NewCard(compo);
+            s.carde_type = _data.GetModelCard(Random.Range(0, _data.GetSizeModel()));
         }
+
         if (_view != null) _view.CreateCard(newobj);
         AddInv(newobj);
         UpdateInv();
-    }
-
-    private void NewCard(Carte carte)
-    {
-        carte._name = "shield Man";
-        carte._life = 5;
-        carte._attaque = 1;
-        carte._mana = 2;
     }
 
     private void AddInv(GameObject obj)
@@ -175,7 +167,7 @@ public class ControllerCard : MonoBehaviour
         if (!_player_turn) return;
         if (_hover == null) return;
         if (_s_drag.GetLock()) return;
-        if (_s_drag._mana > _data.Getrest())
+        if (_s_drag.carde_type.GetMana() > _data.Getrest())
             NoMana();
         else
         {
@@ -246,7 +238,7 @@ public class ControllerCard : MonoBehaviour
 
     public void DropArea()
     {
-        _data.Setrest(_data.Getrest() - _s_drag._mana);
+        _data.Setrest(_data.Getrest() - _s_drag.carde_type.GetMana());
 
         // update view mana
 
