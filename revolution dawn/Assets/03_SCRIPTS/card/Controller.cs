@@ -104,9 +104,9 @@ public class ControllerCard : MonoBehaviour
     private void NewCard(Carte carte)
     {
         carte._name = "shield Man";
-        carte._life = "5";
-        carte._attaque = "1";
-        carte._mana = "2";
+        carte._life = 5;
+        carte._attaque = 1;
+        carte._mana = 2;
     }
 
     private void AddInv(GameObject obj)
@@ -172,12 +172,19 @@ public class ControllerCard : MonoBehaviour
 
     private void Click(InputAction.CallbackContext ctx)
     {
+        Debug.Log($"{_data.Getrest()}");
         if (!_player_turn) return;
         if (_hover == null) return;
         if (_s_drag.GetLock()) return;
-        _click_check = true;
-        _distannce_drag = _mousePos;
-        _s_drag.Select();     
+        if (_s_drag._mana > _data.Getrest())
+            NoMana();
+        else
+        {
+            _click_check = true;
+            _distannce_drag = _mousePos;
+            _s_drag.Select();
+        }
+    
     }
 
     private void UnClick(InputAction.CallbackContext ctx)
@@ -240,6 +247,10 @@ public class ControllerCard : MonoBehaviour
 
     public void DropArea()
     {
+        _data.Setrest(_data.Getrest() - _s_drag._mana);
+
+        // update view mana
+
         _area_target.DropCard(_s_drag);
         _s_drag.MoveToParent(_area_hover);
         _s_drag.Drop();
@@ -255,6 +266,23 @@ public class ControllerCard : MonoBehaviour
     public void SetPlayerTurn(bool player_turn)
     {
         _player_turn = player_turn;
+        if (!_player_turn) ForceDrop();
+        else
+        {
+            _data.SetMana(_data.GetMana() + 1);
+            _data.Setrest(_data.GetMana());
+        }
+    }
+    public void ForceDrop()
+    {
+        _click_check = false;
+        _area_hover = null;
+        if (_s_drag == null) return;
+        DropCard();
+    }
+    public void NoMana()
+    {
+        // visu
     }
 
 }

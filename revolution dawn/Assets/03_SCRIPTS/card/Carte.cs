@@ -7,9 +7,9 @@ using UnityEngine.UI;
 public class Carte : MonoBehaviour
 {
     public string _name;
-    public string _life;
-    public string _attaque;
-    public string _mana;
+    public int _life;
+    public int _attaque;
+    public int _mana;
 
     public TMP_Text _tmp_name;
     public TMP_Text _tmp_life;

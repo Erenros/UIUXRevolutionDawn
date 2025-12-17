@@ -8,8 +8,7 @@ public class Model : MonoBehaviour
 {
     [SerializeField] private int _life_p = 3;
     [SerializeField] private int _life_e = 3;
-    [SerializeField] private int _mana_p = 0;
-    [SerializeField] private int _mana_e = 0;
+    [SerializeField] private int _mana = 2;
     [SerializeField] private int _hand_max = 5;
     [SerializeField] private float _time_to_play = 10;
     [SerializeField] private float _rota_inv_multi = 100;
@@ -21,11 +20,15 @@ public class Model : MonoBehaviour
     [SerializeField] private GameObject _card_Moving;
     [SerializeField] private GameObject _hover_parent;
 
+    private int _mana_rest = 0;
+
 
     public int GetLifeP() {  return _life_p; }
     public int GetLifeE() { return _life_p; }
-    public int GetManaP() { return _mana_p; }
-    public int GetManaE() { return _mana_p; }
+    public int GetMana() { return _mana; }
+    public void SetMana(int m) { _mana = m; }
+    public int Getrest() { return _mana_rest; }
+    public void Setrest(int m) { _mana_rest = m; }
     public int GetHandMax() { return _hand_max; }
     public float GetTimeToPlay() { return _time_to_play; }
 
@@ -37,10 +40,6 @@ public class Model : MonoBehaviour
     public void RemoveLife(int life) { _life_p -= life; if (_life_p < 0) _life_p = 0; }
     public void RemoveLife() { _life_p -= 1; if (_life_p < 0) _life_p = 0; }
     public void SetLife(int life) { _life_p = life; }
-
-    public void AddMoney(int money) { _mana_p += money; }
-    public void RemoveMoney(int money) { _mana_p -= money; if (_mana_p < 0) _mana_p = 0; }
-    public void SetMoney(int money) { _mana_p = money; }
 
     public void AddInv(Element_Inv card) { _card_in_inv.Add(card);}
     public GameObject GetParent(GameObject card) 
