@@ -26,7 +26,6 @@ public class boutonnextturn : MonoBehaviour
 
     public void Click()
     {
-        Debug.Log("click");
         if (!_active)return;
         TimeOver();
     }

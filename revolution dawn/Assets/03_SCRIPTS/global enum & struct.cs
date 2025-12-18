@@ -37,3 +37,10 @@ public enum Capa
     Venimeux,
     Vol_vie,
 }
+
+public enum Turn
+{
+    Player,
+    Ennemi,
+    Battle
+}

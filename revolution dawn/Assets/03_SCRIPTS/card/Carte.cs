@@ -27,10 +27,6 @@ public class Carte : MonoBehaviour
 
     [SerializeField] private Animator _anima;
 
-    [SerializeField] private Capa _capa = Capa.None;
-
-    [SerializeField] private TypePos _TypePos = TypePos.mid;
-
 
     private Color _def_color;
 
@@ -197,10 +193,6 @@ public class Carte : MonoBehaviour
     public void DesactiveRay()
     {
         _persso.raycastTarget = false;
-    }
-    public TypePos GetTypePosCard()
-    {
-        return _TypePos;
     }
     public void HoverArea()
     {

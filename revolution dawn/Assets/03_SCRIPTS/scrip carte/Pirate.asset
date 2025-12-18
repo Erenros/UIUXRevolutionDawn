@@ -18,4 +18,5 @@ MonoBehaviour:
   _life: 2
   _mana: 2
   _att: 1
+  _type: 1
   GetCardEffect: []

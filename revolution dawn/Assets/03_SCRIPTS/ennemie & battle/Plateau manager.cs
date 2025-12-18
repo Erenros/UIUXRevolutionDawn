@@ -1,12 +1,26 @@
+using JetBrains.Annotations;
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Plateaumanager : MonoBehaviour
+public class PlateauManager : MonoBehaviour
 {
-    [SerializeField] private List<List<Area>> _plateau_j;
-    [SerializeField] private List<List<Area>> _plateau_e;
+    [SerializeField] private List<Area> _areas_ligene1_e;
+    [SerializeField] private List<Area> _areas_ligene2_e;
+    [SerializeField] private List<Area> _areas_ligene3_e;
 
+    [SerializeField] private List<Area> _areas_ligene1_p;
+    [SerializeField] private List<Area> _areas_ligene2_p;
+    [SerializeField] private List<Area> _areas_ligene3_p;
+
+    private List<List<Area>> _plateau_j = new();
+    private List<List<Area>> _plateau_e = new();
+
+    private void Start()
+    {
+        _plateau_e = new() { _areas_ligene1_e, _areas_ligene2_e, _areas_ligene3_e };
+        _plateau_j = new() { _areas_ligene1_p, _areas_ligene2_p, _areas_ligene3_p };
+    }
     public Area GetCardInJ(int l, int c)
     {
         return _plateau_j[l][c];
@@ -100,5 +114,18 @@ public class Plateaumanager : MonoBehaviour
             }
         }
         return true;
+    }
+
+    public bool GetRandomArea(TypePos type_pos, out Area a)
+    {
+        
+        for (int try_find = 0; try_find < 10; try_find++)
+        {
+            List<Area> l_temp = _plateau_e[Random.Range(0, _plateau_e.Count)];
+            a = l_temp[Random.Range(0, l_temp.Count)];
+            if (a.GetFree()) return true;
+        }
+        a = null;
+        return false;
     }
 }
