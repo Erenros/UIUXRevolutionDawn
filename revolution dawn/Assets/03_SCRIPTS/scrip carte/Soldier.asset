@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _persso: {fileID: 21300000, guid: 8ad15daea52a1f34f9e97722a80e9f27, type: 3}
   _name: Soldier
-  _text: ha ha ha humain
+  _text: Il est unique, du moins il le croit parce que ses parents le lui ont dit
   _life: 2
   _mana: 1
   _att: 2

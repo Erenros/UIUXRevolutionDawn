@@ -46,7 +46,10 @@ public class ControllerCard : MonoBehaviour
         _click.action.started += Click;
         _click.action.canceled += UnClick;
 
+        _data.SetrestP(_data.GetMana());
+        _view.UpdateInfoJ_mana(_data.GetrestP(), _data.GetMana());
     }
+
     private void OnDestroy()
     {
         eventmanager.CarteHover -= CardHover;
@@ -168,7 +171,7 @@ public class ControllerCard : MonoBehaviour
         if (!_player_turn) return;
         if (_hover == null) return;
         if (_s_drag.GetLock()) return;
-        if (_s_drag.carde_type.GetMana() > _data.Getrest())
+        if (_s_drag.carde_type.GetMana() > _data.GetrestP())
             NoMana();
         else
         {
@@ -239,8 +242,8 @@ public class ControllerCard : MonoBehaviour
 
     public void DropArea()
     {
-        _data.Setrest(_data.Getrest() - _s_drag.carde_type.GetMana());
-        _view.UpdateInfoJ_mana(_data.Getrest(), _data.GetMana());
+        _data.SetrestP(_data.GetrestP() - _s_drag.carde_type.GetMana());
+        _view.UpdateInfoJ_mana(_data.GetrestP(), _data.GetMana());
 
         // update view mana
 
@@ -264,8 +267,8 @@ public class ControllerCard : MonoBehaviour
         else
         {
             _data.SetMana(_data.GetMana() + 1);
-            _data.Setrest(_data.GetMana());
-            _view.UpdateInfoJ_mana(_data.Getrest(), _data.GetMana());
+            _data.SetrestP(_data.GetMana());
+            _view.UpdateInfoJ_mana(_data.GetrestP(), _data.GetMana());
         }
     }
     public void ForceDrop()

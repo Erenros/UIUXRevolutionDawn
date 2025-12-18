@@ -2,15 +2,13 @@ using UnityEngine;
 
 public class BattleControler : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private Model _data;
+    [SerializeField] private View _view;
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        _data.SetLifeE(_data.GetLifeMaxE());
+        _data.SetLifeP(_data.GetLifeMaxP());
+        _view.UpdateInfoE_life(_data.GetLifeE(), _data.GetLifeMaxE());
+        _view.UpdateInfoJ_life(_data.GetLifeP(), _data.GetLifeMaxP());
     }
 }
