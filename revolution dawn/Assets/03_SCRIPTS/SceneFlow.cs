@@ -46,20 +46,29 @@ public class SceneFlow : MonoBehaviour
     {
         isTransitioning = true;
 
-        // Charger la scène de jeu en Single
-        var opLoad = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single);
-        while (!opLoad.isDone) yield return null;
-
-        // Charger les UI en Additive si besoin
-        foreach (var uiScene in uiAutoLoadScenes)
+        try
         {
-            if (!SceneManager.GetSceneByName(uiScene).isLoaded)
+            var opLoad = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single);
+            if (opLoad != null)
             {
-                var opUI = SceneManager.LoadSceneAsync(uiScene, LoadSceneMode.Additive);
-                while (!opUI.isDone) yield return null;
+                while (!opLoad.isDone) yield return null;
+            }
+
+            foreach (var uiScene in uiAutoLoadScenes)
+            {
+                if (!string.IsNullOrEmpty(uiScene) && !SceneManager.GetSceneByName(uiScene).isLoaded)
+                {
+                    var opUI = SceneManager.LoadSceneAsync(uiScene, LoadSceneMode.Additive);
+                    if (opUI != null)
+                    {
+                        while (!opUI.isDone) yield return null;
+                    }
+                }
             }
         }
-
-        isTransitioning = false;
+        finally
+        {
+            isTransitioning = false;
+        }
     }
 }

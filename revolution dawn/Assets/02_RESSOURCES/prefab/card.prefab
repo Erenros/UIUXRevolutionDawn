@@ -130,8 +130,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26
-  m_fontSizeBase: 26
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -387,9 +387,9 @@ RectTransform:
   m_Father: {fileID: 8523435694140260415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: -0.124999955, y: 0.37671232}
-  m_AnchorMax: {x: 0.15274075, y: 0.6232877}
-  m_AnchoredPosition: {x: -2.1, y: 0}
-  m_SizeDelta: {x: 4.1545, y: 0}
+  m_AnchorMax: {x: 0.23600002, y: 0.6232877}
+  m_AnchoredPosition: {x: -4.5000076, y: 0}
+  m_SizeDelta: {x: 8.7843, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6753817221187156478
 CanvasRenderer:
@@ -446,8 +446,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26
-  m_fontSizeBase: 26
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -678,7 +678,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.656, y: 0}
   m_AnchorMax: {x: 0.924742, y: 0.94620913}
-  m_AnchoredPosition: {x: 0.000015259, y: 0.72079086}
+  m_AnchoredPosition: {x: 0.000015258789, y: 0.72079086}
   m_SizeDelta: {x: 0, y: 1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3817426390220571940
@@ -1152,9 +1152,9 @@ RectTransform:
   m_Father: {fileID: 8523435694140260415}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.875, y: 0.37671232}
-  m_AnchorMax: {x: 1.1712223, y: 0.6232877}
-  m_AnchoredPosition: {x: -1.5999985, y: 0}
-  m_SizeDelta: {x: 2.8171, y: 0}
+  m_AnchorMax: {x: 1.2175184, y: 0.6232877}
+  m_AnchoredPosition: {x: -2.4999924, y: 0}
+  m_SizeDelta: {x: 11.021, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5017267589861265664
 CanvasRenderer:
@@ -1211,8 +1211,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26
-  m_fontSizeBase: 26
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
