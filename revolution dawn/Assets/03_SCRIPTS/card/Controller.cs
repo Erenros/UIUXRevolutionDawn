@@ -114,6 +114,7 @@ public class ControllerCard : MonoBehaviour
         element.parent = parent;
 
         _data.AddInv(element);
+        _view.UpdatCard(_data.GetInvCarte().Count);
     }
 
     private void UpdateInv()
@@ -239,6 +240,7 @@ public class ControllerCard : MonoBehaviour
     public void DropArea()
     {
         _data.Setrest(_data.Getrest() - _s_drag.carde_type.GetMana());
+        _view.UpdateInfoJ_mana(_data.Getrest(), _data.GetMana());
 
         // update view mana
 
@@ -251,7 +253,8 @@ public class ControllerCard : MonoBehaviour
         Element_Inv e = _data.GetElement(_s_drag.gameObject);
         _data.RemoveInv(e);
         Destroy(e.parent);
-        UpdateInv();
+        UpdateInv(); 
+        _view.UpdatCard(_data.GetInvCarte().Count);
     }
 
     public void SetPlayerTurn(bool player_turn)
@@ -262,6 +265,7 @@ public class ControllerCard : MonoBehaviour
         {
             _data.SetMana(_data.GetMana() + 1);
             _data.Setrest(_data.GetMana());
+            _view.UpdateInfoJ_mana(_data.Getrest(), _data.GetMana());
         }
     }
     public void ForceDrop()
