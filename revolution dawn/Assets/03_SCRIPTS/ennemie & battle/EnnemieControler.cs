@@ -14,14 +14,18 @@ public class EnnemieControler : MonoBehaviour
     }
     public void EnnemiePlay()
     {
+        _data.SetrestE(_data.GetMana());
         int breaker = 0;
         int try_compte = 0;
-        while (_data.GetPlateauManager().PlateauFullE() || breaker>100)
+        while (_data.GetPlateauManager().PlateauFullE() || breaker<100)
         {
             CardType new_card = _data.GetCardManager().GetRandomCard(_data.GetrestE());
-            if (_data.GetPlateauManager().GetRandomArea(new_card.GetTypePos(), out var area))
-                PlaceCrad(new_card,area);
-            else 
+            if (new_card != null)
+            {
+                PlateauManager plateau = _data.GetPlateauManager();
+                if (plateau.GetRandomArea(new_card.GetTypePos(), out var area))
+                    PlaceCrad(new_card, area);
+            }
                 try_compte++;
 
 

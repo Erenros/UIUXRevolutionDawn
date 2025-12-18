@@ -39,6 +39,7 @@ public class managertimer : MonoBehaviour
     private void End()
     {
         eventmanager.EndTime?.Invoke();
+        _active = false;
     }
     public void ResetTimer()
     {

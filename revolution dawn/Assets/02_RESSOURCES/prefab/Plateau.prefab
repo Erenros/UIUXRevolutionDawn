@@ -862,15 +862,15 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 455487469627454815}
-  - {fileID: 7470963749162253873}
-  - {fileID: 8905582696837185706}
-  - {fileID: 4601445201632472488}
-  - {fileID: 4124276984433040695}
-  - {fileID: 4655217136646410932}
   - {fileID: 3176758788395335898}
   - {fileID: 2380079514367411138}
   - {fileID: 9123529196386821422}
+  - {fileID: 4601445201632472488}
+  - {fileID: 4124276984433040695}
+  - {fileID: 4655217136646410932}
+  - {fileID: 455487469627454815}
+  - {fileID: 7470963749162253873}
+  - {fileID: 8905582696837185706}
   m_Father: {fileID: 1046333618269043470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.50156844, y: 0.0000026526368}

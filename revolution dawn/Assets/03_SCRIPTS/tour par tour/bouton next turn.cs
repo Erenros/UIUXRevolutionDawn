@@ -42,8 +42,8 @@ public class boutonnextturn : MonoBehaviour
 
     private void TimeOver()
     {
-        eventmanager.NextTurn?.Invoke();
         _time_mana.ResetTimer();
+        eventmanager.NextTurn?.Invoke();
     }
 
     public void SetTimer(float time)
