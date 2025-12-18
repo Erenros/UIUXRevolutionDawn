@@ -21,6 +21,10 @@ public class View : MonoBehaviour
     [SerializeField] private Image _bar_mana_j;
 
 
+    [SerializeField] private TMP_Text _transition_text;
+    [SerializeField] private Animator _transition_animator;
+
+
 
     public GameObject CreateCard(GameObject c)
     {
@@ -65,6 +69,12 @@ public class View : MonoBehaviour
     {
         _text_mana_j.text = $"{mana}";
         _bar_mana_j.fillAmount = (mana / mana_m);
+    }
+
+    public void Transition(string text)
+    {
+        _transition_text.text = text;
+        _transition_animator.Play("spawn");
     }
 
 }

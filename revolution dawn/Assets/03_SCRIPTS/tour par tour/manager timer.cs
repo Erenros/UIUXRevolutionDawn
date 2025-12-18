@@ -18,7 +18,6 @@ public class managertimer : MonoBehaviour
 
     public void Init(float f)
     {
-        Debug.Log("start time");
         _active = true;
         _full_time = f;
         _timer = f;

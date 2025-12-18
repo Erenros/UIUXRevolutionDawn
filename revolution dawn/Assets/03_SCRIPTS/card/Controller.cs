@@ -224,7 +224,7 @@ public class ControllerCard : MonoBehaviour
     public void AreaHover(Area area)
     {
         if (_s_drag == null) return;
-        if (!area.GetFree(_s_drag.GetTypePosCard()))
+        if (!area.GetFree(_s_drag.carde_type.GetTypePos()))
             return;
         _area_target = area;
         _area_hover = area.gameObject;

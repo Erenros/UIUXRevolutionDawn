@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.Rendering;
 
 public class EnnemieControler : MonoBehaviour
 {
@@ -13,9 +14,25 @@ public class EnnemieControler : MonoBehaviour
     }
     public void EnnemiePlay()
     {
-        while (_data.GetPlateauManager().PlateauFullE())
+        int breaker = 0;
+        int try_compte = 0;
+        while (_data.GetPlateauManager().PlateauFullE() || breaker>100)
         {
+            CardType new_card = _data.GetCardManager().GetRandomCard(_data.GetrestE());
+            if (_data.GetPlateauManager().GetRandomArea(new_card.GetTypePos(), out var area))
+                PlaceCrad(new_card,area);
+            else 
+                try_compte++;
 
+
+            if (_data.GetrestE() <= 0) 
+                return;
+            breaker++;
         }
+    }
+    private void PlaceCrad(CardType card,Area area)
+    {
+        Debug.Log($"{card.GetTypePos()} : {area.name}");
+        _data.SetrestE(_data.GetrestE() - card.GetMana());
     }
 }

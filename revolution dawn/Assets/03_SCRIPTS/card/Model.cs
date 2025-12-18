@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Splines;
 
@@ -22,11 +23,12 @@ public class Model : MonoBehaviour
     [SerializeField] private GameObject _card_Moving;
     [SerializeField] private GameObject _hover_parent;
     [SerializeField] private CardManager _card_manager;
-    [SerializeField] private Plateaumanager _plateau_manager;
+    [SerializeField] private PlateauManager _plateau_manager;
+
 
     private int _mana_rest_p = 0;
     private int _mana_rest_e = 0;
-    public Plateaumanager GetPlateauManager() { return _plateau_manager; }
+    public PlateauManager GetPlateauManager() { return _plateau_manager; }
     public CardManager GetCardManager() { return _card_manager; }
     public int GetLifeP() {  return _life_p; }
     public int GetLifeE() { return _life_p; }
@@ -91,6 +93,7 @@ public class Model : MonoBehaviour
     public GameObject GetCardParentVisu() { return _card_parent_visu; }
     public GameObject GetCardMove() { return _card_Moving; }
     public GameObject GetHoverParent() { return _hover_parent; }
+
 
 
 }
