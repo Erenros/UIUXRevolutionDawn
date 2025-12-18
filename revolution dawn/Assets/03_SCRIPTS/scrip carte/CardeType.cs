@@ -16,6 +16,8 @@ public class CardType : ScriptableObject
     [SerializeField] protected int _mana;
     [SerializeField] protected int _att;
 
+    [SerializeField] protected TypePos _type;
+
 
     [SerializeField] public List<CardEffect> GetCardEffect;
     public Sprite GetPersso() { return _persso; }
@@ -26,6 +28,8 @@ public class CardType : ScriptableObject
     public int GetLife() { return _life; }
     public int GetMana() { return _mana; }
     public int GetAtt() { return _att; }
+
+    public TypePos GetTypePos() { return _type; }
 
 
 }
