@@ -5,7 +5,7 @@ using UnityEngine.Splines;
 
 
 public class Model : MonoBehaviour
-{
+{   
     [SerializeField] private int _life_p = 3;
     [SerializeField] private int _life_e = 3;
     [SerializeField] private int _mana = 2;
@@ -19,10 +19,12 @@ public class Model : MonoBehaviour
     [SerializeField] private GameObject _card_parent_visu;
     [SerializeField] private GameObject _card_Moving;
     [SerializeField] private GameObject _hover_parent;
+    [SerializeField] private CardManager _card_manager;
+    [SerializeField] private Plateaumanager _plateau_manager;
 
     private int _mana_rest = 0;
-
-
+    public Plateaumanager GetPlateauManager() { return _plateau_manager; }
+    public CardManager GetCardManager() { return _card_manager; }
     public int GetLifeP() {  return _life_p; }
     public int GetLifeE() { return _life_p; }
     public int GetMana() { return _mana; }

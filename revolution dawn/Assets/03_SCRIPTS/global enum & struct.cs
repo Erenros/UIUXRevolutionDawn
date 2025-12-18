@@ -8,9 +8,8 @@ public struct Element_Inv
     public GameObject parent;
 }
 
-public struct Recup_card
+public struct card
 {
-    public int id;
     public string name;
     public string background;
     public string description;
