@@ -13,13 +13,25 @@ public class Area : MonoBehaviour
 
     private Carte _carte_in;
 
-    public Carte GetCardInZone()
+    public bool GetCardInZone(out Carte c)
     {
-        return _carte_in;
+        if (_carte_in == null)
+        {
+            c = null;
+            return false;
+        }
+        c = _carte_in;
+        return true;
     }
+
 
     public void DropCard(Carte card) { _carte_in = card; }
 
+    public bool GetFree()
+    {
+        if (_carte_in == null) return true;
+        return false;
+    }
     public bool GetFree(TypePos cardTypePos)
     {
         if (_zone_ennemie) return false;

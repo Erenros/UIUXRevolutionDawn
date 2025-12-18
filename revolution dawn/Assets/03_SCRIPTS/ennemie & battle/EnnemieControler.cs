@@ -1,16 +1,14 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class EnnemieControler : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Model _data;
+    public void EnnemiePlay()
     {
-        
-    }
+        while (_data.GetPlateauManager().PlateauFullE())
+        {
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        }
     }
 }

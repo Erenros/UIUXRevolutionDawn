@@ -93,7 +93,7 @@ public class ControllerCard : MonoBehaviour
         // new create card
         if (newobj.TryGetComponent<Carte>(out var s))
         {
-            s.carde_type = _data.GetModelCard(Random.Range(0, _data.GetSizeModel()));
+            s.carde_type = _data.GetCardManager().GetRandomCard();
         }
 
         if (_view != null) _view.CreateCard(newobj);
