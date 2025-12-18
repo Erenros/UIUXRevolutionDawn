@@ -46,25 +46,25 @@ public class View : MonoBehaviour
     {
         _card_number.text = $"{n}";
     }
-    public void UpdateInfoE_life(int life, int life_m)
+    public void UpdateInfoE_life(float life, float life_m)
     {
         _text_life_e.text = $"{life}";
         _bar_life_e.fillAmount = life / life_m;
     }
-    public void UpdateInfoE_mana(int mana, int mana_m)
+    public void UpdateInfoE_mana(float mana, float mana_m)
     {
         _text_mana_e.text = $"{mana}";
         _bar_mana_e.fillAmount = mana / mana_m;
     }
-    public void UpdateInfoJ_life(int life, int life_m)
+    public void UpdateInfoJ_life(float life, float life_m)
     {
         _text_life_j.text = $"{life}";
         _bar_life_j.fillAmount = life / life_m;
     }
-    public void UpdateInfoJ_mana(int mana, int mana_m)
+    public void UpdateInfoJ_mana(float mana, float mana_m)
     {
         _text_mana_j.text = $"{mana}";
-        _bar_mana_j.fillAmount = mana / mana_m;
+        _bar_mana_j.fillAmount = (mana / mana_m);
     }
 
 }

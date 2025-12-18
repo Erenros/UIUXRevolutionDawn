@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _persso: {fileID: 21300000, guid: 8aeb038c881028d488ed6a86b2961bd3, type: 3}
   _name: Shiel Man
-  _text: 'goua hou hou '
+  _text: "Il a un grand bouclier parce qu'il ne veut pas se blesser, mais ils le
+    mettent toujours en premi\xE8re ligne"
   _life: 5
   _mana: 2
   _att: 0
