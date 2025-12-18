@@ -10,6 +10,8 @@ public class controlertat : MonoBehaviour
     [SerializeField] private ControllerCard _control_crad;
     [SerializeField] private EnnemieControler _controler_ennemie;
     [SerializeField] private BattleControler _battle_controler;
+    [SerializeField] private AudioSource _playerTurnSource;
+    [SerializeField] private AudioSource _ennemieTurnSource;
 
     private Turn _turn = Turn.Battle;
 
@@ -47,11 +49,12 @@ public class controlertat : MonoBehaviour
         {
             case Turn.Player:
                 Debug.Log("player");
-                _player_turn = !_player_turn;
-                _control_crad.SetPlayerTurn(_player_turn);
-                _next_bouton.SetActiv(_player_turn);
+                _control_crad.SetPlayerTurn(true);
+                _next_bouton.SetActiv(true);
                 break;
             case Turn.Ennemi:
+                _control_crad.SetPlayerTurn(false);
+                _next_bouton.SetActiv(false);
                 Debug.Log("ennemie");
                 _controler_ennemie.EnnemiePlay();
                 break;
@@ -64,6 +67,17 @@ public class controlertat : MonoBehaviour
     public void activationt()
     {
         NextTurn();
+    }
+    private void PlaySoundInStatTurn()
+    {
+        if (_player_turn)
+        {
+            if (_playerTurnSource != null) _playerTurnSource.Play();
+        }
+        else
+        {
+            if (_ennemieTurnSource != null) _ennemieTurnSource.Play();
+        }
     }
 }
 
