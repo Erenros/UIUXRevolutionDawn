@@ -1,6 +1,3 @@
-using System.Threading;
-using Unity.VisualScripting;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class controlertat : MonoBehaviour
@@ -32,12 +29,15 @@ public class controlertat : MonoBehaviour
         {
             case Turn.Player:
                 _turn = Turn.Ennemi;
+                _data.GetTrans().PlayAnima("enemy turn");
                 break;
             case Turn.Ennemi:
                 _turn = Turn.Battle;
+                _data.GetTrans().PlayAnima("Battle !");
                 break;
             case Turn.Battle:
                 _turn = Turn.Player;
+                _data.GetTrans().PlayAnima("your turn");
                 break;
         }
         NewTurn();
@@ -48,18 +48,15 @@ public class controlertat : MonoBehaviour
         switch (_turn)
         {
             case Turn.Player:
-                Debug.Log("player");
                 _control_crad.SetPlayerTurn(true);
-                _next_bouton.SetActiv(true);
+                _next_bouton.SetActiv();
                 break;
             case Turn.Ennemi:
                 _control_crad.SetPlayerTurn(false);
-                _next_bouton.SetActiv(false);
-                Debug.Log("ennemie");
-                _controler_ennemie.EnnemiePlay();
+                _next_bouton.SetDesactiv();
+                StartCoroutine(_controler_ennemie.EnnemiePlay());
                 break;
             case Turn.Battle:
-                Debug.Log("battle");
                 break;
         }
     }

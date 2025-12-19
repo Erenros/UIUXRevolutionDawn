@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class boutonnextturn : MonoBehaviour
@@ -5,6 +6,7 @@ public class boutonnextturn : MonoBehaviour
     [SerializeField] private managertimer _time_mana;
     private bool _active = false;
     private float _time = 0;
+    [SerializeField] private Animator _animator;
 
     private void Start()
     {
@@ -17,11 +19,25 @@ public class boutonnextturn : MonoBehaviour
 
     public void Hover()
     {
-        // visu
+        if (_active)
+        {
+            _animator.Play("hovert");
+        }
+        else
+        {
+            _animator.Play("hoverf");
+        }
     }
     public void Unhover()
     {
-        // visu
+        if (_active)
+        {
+            _animator.Play("unhovert");
+        }
+        else
+        {
+            _animator.Play("unhoverf");
+        }
     }
 
     public void Click()
@@ -30,13 +46,16 @@ public class boutonnextturn : MonoBehaviour
         TimeOver();
     }
 
-    public void SetActiv(bool etat)
+    public void SetActiv()
     {
-        _active = etat;
-        if (etat)
-        {
-            _time_mana.Init(_time);
-        }
+        _active = true;
+        _time_mana.Init(_time);
+        // visu
+    }
+    public void SetDesactiv()
+    {
+        _active = false;
+        _time_mana.ResetTimer();
         // visu
     }
 

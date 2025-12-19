@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -194,13 +193,9 @@ public class Carte : MonoBehaviour
     {
         _persso.raycastTarget = false;
     }
-    public void HoverArea()
+    public void DropAnim()
     {
-        // effect visu
-    }
-    public void UnhoverArea()
-    {
-        // effect visu
+        _anima.Play("drop");
     }
 
 
@@ -212,5 +207,10 @@ public class Carte : MonoBehaviour
     public void SetPersso(Sprite p)
     {
         _persso.sprite = p;
+    }
+
+    public void PlaySpawn()
+    {
+        _anima.Play("spawne");
     }
 }

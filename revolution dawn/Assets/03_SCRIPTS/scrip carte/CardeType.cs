@@ -1,8 +1,5 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.LookDev;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "NewCard", menuName = "Cards/CardType")]
 public class CardType : ScriptableObject

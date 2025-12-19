@@ -1,6 +1,6 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.Splines;
 
@@ -13,6 +13,7 @@ public class Model : MonoBehaviour
     [SerializeField] private int _life_rest_e = 3;
     [SerializeField] private int _mana = 2;
     [SerializeField] private int _hand_max = 5;
+    [SerializeField] private int _number_start = 5;
     [SerializeField] private float _time_to_play = 10;
     [SerializeField] private float _rota_inv_multi = 100;
     [SerializeField] private List<Element_Inv> _card_in_inv = new();
@@ -24,12 +25,15 @@ public class Model : MonoBehaviour
     [SerializeField] private GameObject _hover_parent;
     [SerializeField] private CardManager _card_manager;
     [SerializeField] private PlateauManager _plateau_manager;
+    [SerializeField] private TransPanel _transition;
 
 
     private int _mana_rest_p = 0;
     private int _mana_rest_e = 0;
+    public TransPanel GetTrans() { return _transition;}
     public PlateauManager GetPlateauManager() { return _plateau_manager; }
     public CardManager GetCardManager() { return _card_manager; }
+    public int GetCardNumberStart() { return _number_start; }
     public int GetLifeP() {  return _life_p; }
     public int GetLifeE() { return _life_p; }
     public int GetMana() { return _mana; }

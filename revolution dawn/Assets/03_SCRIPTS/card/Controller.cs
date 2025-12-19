@@ -1,10 +1,7 @@
-using TMPro;
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Splines;
-using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
 
 public class ControllerCard : MonoBehaviour
 {
@@ -48,6 +45,8 @@ public class ControllerCard : MonoBehaviour
 
         _data.SetrestP(_data.GetMana());
         _view.UpdateInfoJ_mana(_data.GetrestP(), _data.GetMana());
+        DropCardInv();
+        SetPlayerTurn(false);
     }
 
     private void OnDestroy()
@@ -144,7 +143,19 @@ public class ControllerCard : MonoBehaviour
             index++;
         }
     }
+    private void DropCardInv()
+    {
+        StartCoroutine(DropCardRoutine());
+    }
 
+    private IEnumerator DropCardRoutine()
+    {
+        for (int i = 0; i < _data.GetCardNumberStart(); i++)
+        {
+            AddCard();
+            yield return new WaitForSeconds(0.1f);
+        }
+    }
 
 
 
@@ -228,7 +239,6 @@ public class ControllerCard : MonoBehaviour
             return;
         _area_target = area;
         _area_hover = area.gameObject;
-        _s_drag.HoverArea();
 
     }
     public void AreaUnhover(Area area)
@@ -237,7 +247,6 @@ public class ControllerCard : MonoBehaviour
         if (area != _area_target) return;
         _area_hover = null; 
         _area_target = null;
-        _s_drag.UnhoverArea();
     }
 
     public void DropArea()
@@ -245,8 +254,7 @@ public class ControllerCard : MonoBehaviour
         _data.SetrestP(_data.GetrestP() - _s_drag.carde_type.GetMana());
         _view.UpdateInfoJ_mana(_data.GetrestP(), _data.GetMana());
 
-        // update view mana
-
+        _s_drag.DropAnim();
         _area_target.DropCard(_s_drag);
         _s_drag.MoveToParent(_area_hover);
         _s_drag.Drop();
