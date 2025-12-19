@@ -166,7 +166,9 @@ public class Carte : MonoBehaviour
     {
         transform.rotation = Quaternion.Lerp(transform.rotation, _rota_target, Time.deltaTime * _rota_speed); 
         if (Quaternion.Dot(transform.rotation, _rota_target) < 0.1)
+        {
             _rota = false;
+        }
     }
     public void SetPosition(Vector3 pos)
     {
