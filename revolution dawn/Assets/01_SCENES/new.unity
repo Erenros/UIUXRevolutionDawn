@@ -4762,7 +4762,7 @@ GameObject:
   - component: {fileID: 1314453795}
   - component: {fileID: 1314453794}
   m_Layer: 0
-  m_Name: Controller crad
+  m_Name: Controller card
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
