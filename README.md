@@ -1,34 +1,31 @@
-📂 Classes importantes à consulter
+# Classes importantes à consulter
 
 Ce projet contient plusieurs dossiers, mais certaines classes sont essentielles pour comprendre le fonctionnement du jeu.
 
-📁 03-script
-🃏 Carte
+## 03-script
+### Carte
 
 Dans le dossier carte, les classes principales sont :
 
-Controller
+* **Controller**
+* **Model**
+* **View**
 
-Model
+Elles gèrent la logique, les données et l’affichage de la carte.
 
-View
-
-➡️ Elles gèrent la logique, les données et l’affichage de la carte.
-
-⚔️ Ennemie & Battle
+### Ennemie & Battle
 
 Dans les dossiers ennemie et battle, les classes importantes sont :
 
-BattleController
+* **BattleController**
+* **EnnemieController**
 
-EnnemieController
+Elles s’occupent de la gestion des ennemis et des combats.
 
-➡️ Elles s’occupent de la gestion des ennemis et des combats.
-
-🔁 Tour par tour
+### Tour par tour
 
 Dans le dossier tour par tour, la classe à regarder est :
 
-ControllerState 
+* **ControllerState**
 
-➡️ Elle gère le système de jeu en tour par tour.
+Elle gère le système de jeu en tour par tour.
