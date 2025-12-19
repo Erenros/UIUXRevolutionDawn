@@ -137,7 +137,8 @@ public class ControllerCard : MonoBehaviour
 
             Carte c = e.obj.GetComponent<Carte>();
             c.MoveToParent(e.parent);
-            c.SetRotation(Quaternion.Euler(0, 0, -(ecart * index - 0.5f) * _data.GetRotaInvMult()));
+            c.SetRotation(e.parent.transform.rotation);
+            c.RotationMove();
 
 
             index++;
@@ -153,6 +154,7 @@ public class ControllerCard : MonoBehaviour
         for (int i = 0; i < _data.GetCardNumberStart(); i++)
         {
             AddCard();
+            UpdateInv();
             yield return new WaitForSeconds(0.1f);
         }
     }
