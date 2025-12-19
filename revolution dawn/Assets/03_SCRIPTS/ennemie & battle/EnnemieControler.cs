@@ -19,7 +19,7 @@ public class EnnemieControler : MonoBehaviour
         _data.SetrestE(_data.GetMana());
         int breaker = 0;
         int try_compte = 0;
-        while (_data.GetPlateauManager().PlateauFullE() || breaker<100)
+        while (breaker<100)
         {
             CardType new_card = _data.GetCardManager().GetRandomCard(_data.GetrestE());
             if (new_card != null)
