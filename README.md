@@ -29,6 +29,6 @@ EnnemieController
 
 Dans le dossier tour par tour, la classe à regarder est :
 
-ControllerState (ou Controller état, selon le nom exact)
+ControllerState 
 
 ➡️ Elle gère le système de jeu en tour par tour.
